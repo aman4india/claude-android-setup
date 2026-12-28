@@ -23,7 +23,9 @@ Made for BitChat.
    `compileSdk = 35` and Android Gradle plugin 8.7 defaults to build-tools 34.0.0.
 5. Makes `gradlew` executable in each cloned repo, and sets `core.fileMode false`
    there so git doesn't show it as a change.
-6. Writes `~/.claude/CLAUDE.md`, replacing any existing one, with instructions for Claude.
+6. Adds a Gradle init script that tries Google's mirror of Maven Central first, because
+   Central often rate-limits cloud containers (HTTP 429). Central stays as the fallback.
+7. Writes `~/.claude/CLAUDE.md`, replacing any existing one, with instructions for Claude.
 
 It is safe to run again.
 

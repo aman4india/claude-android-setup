@@ -29,6 +29,26 @@ for g in */gradlew; do
   fi
 done
 
+# Try Google's mirror first: Maven Central often rate-limits cloud containers (HTTP 429)
+mkdir -p ~/.gradle/init.d
+cat > ~/.gradle/init.d/maven-central-mirror.gradle <<'GRADLE'
+def mirrorFirst = { repos ->
+  if (!repos.any { it instanceof MavenArtifactRepository && it.url.host == 'repo.maven.apache.org' }) return
+  def mirror = repos.maven {
+    name = 'MavenCentralMirror'
+    url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+    content { excludeGroupByRegex('androidx\\..*'); excludeGroupByRegex('com\\.android\\..*') }
+  }
+  repos.remove(mirror)
+  repos.addFirst(mirror)
+}
+settingsEvaluated { s ->
+  mirrorFirst(s.pluginManagement.repositories)
+  mirrorFirst(s.dependencyResolutionManagement.repositories)
+}
+allprojects { afterEvaluate { p -> mirrorFirst(p.repositories) } }
+GRADLE
+
 # Instructions for Claude
 mkdir -p ~/.claude
 cat > ~/.claude/CLAUDE.md <<'MD'
