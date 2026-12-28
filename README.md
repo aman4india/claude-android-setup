@@ -21,7 +21,9 @@ Made for BitChat.
 3. Installs `platform-tools`, `platforms;android-36` and `build-tools;36.0.0`.
 4. Installs `platforms;android-35` and `build-tools;34.0.0`, because BitChat has
    `compileSdk = 35` and Android Gradle plugin 8.7 defaults to build-tools 34.0.0.
-5. Writes `~/.claude/CLAUDE.md`, replacing any existing one, with instructions for Claude.
+5. Makes `gradlew` executable in each cloned repo, and sets `core.fileMode false`
+   there so git doesn't show it as a change.
+6. Writes `~/.claude/CLAUDE.md`, replacing any existing one, with instructions for Claude.
 
 It is safe to run again.
 

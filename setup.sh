@@ -21,6 +21,14 @@ yes | "$SDKM" --sdk_root="$SDK" --licenses >/dev/null
   "platforms;android-36" "build-tools;36.0.0" \
   "platforms;android-35" "build-tools;34.0.0" >/dev/null
 
+# Make ./gradlew runnable in each cloned repo, without git showing it as a change
+for g in */gradlew; do
+  if [ -f "$g" ]; then
+    chmod +x "$g"
+    git -C "$(dirname "$g")" config core.fileMode false
+  fi
+done
+
 # Instructions for Claude
 mkdir -p ~/.claude
 cat > ~/.claude/CLAUDE.md <<'MD'
